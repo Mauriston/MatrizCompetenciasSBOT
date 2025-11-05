@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz de Competências em Ortopedia e Traumatologia - SBOT</title>
+    
+    <!-- Google Fonts: Montserrat e Ícones (Material Icons) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #00685f;
+            --primary-darker: #004d40;
+            --secondary-color: #f7a827;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --border-light: #e0e0e0;
+            --surgical-bg: #e8f0fe; 
+            --surgical-border: #4285f4; 
+            --surgical-text-color: #1f3054;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: #fff;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            margin: 25px 0;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-header h2 {
+            color: var(--primary-color);
+            margin: 0 0 0 15px;
+            font-size: 1.5rem;
+        }
+        
+        .material-icons {
+            color: var(--primary-color);
+            font-size: 36px;
+        }
+
+        ul { list-style: none; padding-left: 0; }
+        ul li { padding-left: 30px; position: relative; margin-bottom: 12px; }
+        ul li::before {
+            content: 'label';
+            font-family: 'Material Icons';
+            font-size: 20px;
+            color: var(--secondary-color);
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+        
+        /* Estilo para a caixa de competência cirúrgica */
+        .surgical-competence {
+            background-color: var(--surgical-bg);
+            border: 1px solid var(--surgical-border);
+            border-left: 5px solid var(--surgical-text-color);
+            padding: 20px;
+            padding-left: 60px; /* Aumentado para não sobrepor ícone */
+            border-radius: 8px;
+            margin: 20px 0 !important; 
+        }
+
+        .surgical-competence::before {
+            content: 'construction'; /* Ícone representando "ferramentas" */
+            color: var(--surgical-text-color);
+            left: 15px;
+            font-size: 28px;
+        }
+
+        .surgical-competence p {
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .procedure-list {
+            margin-top: 10px;
+            padding-left: 0;
+        }
+        
+        .procedure-list li {
+            font-weight: bold;
+            color: var(--surgical-text-color);
+            margin-bottom: 8px;
+            padding-left: 25px;
+            text-align: left;
+        }
+
+        .procedure-list li::before {
+            content: 'east';
+            color: var(--surgical-text-color);
+            font-weight: normal;
+            font-size: 18px;
+            left: 0;
+        }
+        
+        /* Layout de 2 colunas para desktop */
+        @media (min-width: 768px) {
+            .procedure-list {
+                column-count: 2;
+                column-gap: 30px;
+            }
+            .procedure-list li {
+                break-inside: avoid-column;
+            }
+        }
+
+        .card-content p, .card-content li { margin-bottom: 10px; text-align: justify; }
+        
+        /* Cabeçalho com Logos e Título */
+        .page-header {
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 25px;
+            margin-bottom: 40px;
+        }
+        .page-header-logos {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* Alterado para espaçamento máximo */
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+        .header-logo-link {
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+        .header-logo-link:hover {
+            transform: scale(1.05);
+        }
+        .header-logo {
+            height: 110px; /* Tamanho aumentado */
+            object-fit: contain;
+        }
+        .page-header h1 {
+            color: var(--primary-darker);
+            font-size: 1.8rem;
+            margin: 0;
+            margin-top: 15px; /* Espaço abaixo dos logos */
+        }
+        
+        /* Seções Expansíveis Internas (R1, R2, R3) */
+        .nested-details {
+            margin: 20px 0 15px 0;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .nested-details summary {
+            background-color: #fafafa;
+            font-size: 1.2rem;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            cursor: pointer;
+        }
+        .nested-details summary::-webkit-details-marker { display: none; }
+        .nested-details summary:hover { background-color: #f1f1f1; }
+        .nested-details summary::after {
+            content: 'expand_more';
+            font-family: 'Material Icons';
+            font-size: 24px;
+            transition: transform 0.2s;
+        }
+        .nested-details[open] > summary::after {
+            transform: rotate(180deg);
+        }
+
+        .nested-details .card-content {
+            padding: 20px;
+            border-top: 1px solid var(--border-light);
+        }
+        .nested-details ul {
+            margin-top: 15px;
+        }
+
+        footer { text-align: center; margin-top: 40px; font-size: 0.9rem; color: #777; border-top: 1px solid var(--border-light); padding-top: 20px;}
+        footer a { color: var(--primary-darker); text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .card-header h2 { font-size: 1.3rem; }
+            .page-header h1 { font-size: 1.4rem; }
+            .header-logo { height: 70px; }
+            .page-header-logos { gap: 20px; justify-content: center; } /* Centraliza no mobile */
+            .procedure-list { column-count: 1; } 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <header class="page-header">
+            <div class="page-header-logos">
+                <a href="https://sbot.org.br/" target="_blank" rel="noopener noreferrer" class="header-logo-link">
+                    <img src="https://i.imgur.com/6dTU91A.png" alt="Logo SBOT" class="header-logo">
+                </a>
+                <a href="https://www.getaverso.com" target="_blank" rel="noopener noreferrer" class="header-logo-link">
+                    <img src="https://i.imgur.com/XB4hLcS.png" alt="Logo Getaverso" class="header-logo">
+                </a>
+                <a href="https://www.gov.br/mec/pt-br/residencia-medica" target="_blank" rel="noopener noreferrer" class="header-logo-link">
+                    <img src="https://i.imgur.com/iHFQ2RI.png" alt="Logo Programa de Residência Médica" class="header-logo">
+                </a>
+            </div>
+            <h1>Nova Matriz de Competências da SBOT</h1>
+        </header>
+        
+        <div class="card">
+            <div class="card-header"><i class="material-icons">info</i><h2>Introdução</h2></div>
+            <div class="card-content">
+                <p>O presente documento é uma contribuição da SBOT que tem como finalidade orientar os programas de residência médica e/ou especialização em Ortopedia e Traumatologia sobre os pré-requisitos fundamentais na formação do futuro especialista em Ortopedia e Traumatologia, com vistas nos objetivos educacionais do ensino baseado em competências. A SBOT entende que a adaptação do plano pedagógico dos programas de residência para tais objetivos está em consonância com as práticas atualizadas da especialização médica, além de ser uma demanda da sociedade civil.</p>
+                <p>A matriz SBOT foi construída, revisada e redigida por uma comissão de membros da SBOT indicados por sua expertise na área educacional. Esta construção coletiva foi baseada na primeira matriz de competências do Ministério da Educação, vigente e publicada na resolução n° 22, de 8 de abril de 2019. A partir deste documento e sob a premissa do ordenamento “O ortopedista deve ser capaz de” a matriz de competências em Ortopedia e Traumatologia da SBOT é, então, um aperfeiçoamento da versão vigente, e está dividida em objetivos a todo período da residência médica na área, bem como especificações para cada um dos anos, todos com aspectos gerais e específicos.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><i class="material-icons">track_changes</i><h2>Objetivos a todo período da residência</h2></div>
+            <div class="card-content">
+                <p><strong>Geral:</strong></p>
+                <p>Formar e habilitar médicos nas competências específicas para o diagnóstico das diferentes afecções musculoesqueléticas e de suas possíveis complicações, possibilitando a aplicação do tratamento dessas alterações, incluindo a capacitação para medidas de urgência ao paciente traumatizado nas condutas iniciais e definitivas. Capacitar a prestar atendimento qualificado, integral e ético ao paciente na área de Ortopedia e Traumatologia.</p>
+                <p><strong>Específicos:</strong></p>
+                <ul>
+                    <li>Analisar a história clínica, em particular à ortopedia e traumatologia;</li>
+                    <li>Avaliar os diferentes sinais e sintomas apresentados pelo paciente para identificar o diagnóstico;</li>
+                    <li>Integrar o diagnóstico ao tratamento, mantendo o conceito de interdisciplinaridade e integralidade do paciente;</li>
+                    <li>Explicar a indicação e solicitação de exames complementares necessários ao diagnóstico das afecções ortopédicas;</li>
+                    <li>Avaliar e categorizar a emergência ou urgência no paciente ortopédico;</li>
+                    <li>Executar os primeiros auxílios para o suporte ao paciente politraumatizado;</li>
+                    <li>Identificar as complicações agudas relacionadas às situações de emergência e urgência no paciente ortopédico;</li>
+                    <li>Explicar e realizar imobilizações provisórias ao tratamento clínico das afecções ortopédicas;</li>
+                    <li class="surgical-competence"><p>Explicar e executar as técnicas cirúrgicas ortopédicas nos diferentes graus de complexidade, progressivamente, durante os anos de treinamento em ortopedia e traumatologia;</p></li>
+                    <li>Identificar as complicações do tratamento cirúrgico ortopédico e executar o tratamento apropriado;</li>
+                    <li>Aprimorar a relação médico-paciente e a integração com equipes multiprofissional, zelando pela ética e pela boa convivência;</li>
+                    <li>Comunicar de forma humanizada a natureza e a gravidade da enfermidade ao paciente e seus familiares;</li>
+                    <li>Integrar a responsabilidade do médico à segurança e integridade do paciente, com senso crítico, reconhecendo os limites do conhecimento;</li>
+                    <li>Esclarecer e obter o consentimento do paciente e/ou familiares para a realização de procedimentos ortopédicos;</li>
+                    <li>Integrar aos preceptores e supervisor do programa de residência médica, objetivando melhor aproveitamento do período da formação especializada;</li>
+                    <li>Desenvolver e realizar práticas de educação continuada durante o período da residência médica;</li>
+                    <li>Desenvolver e participar de ações que auxiliem a população na prevenção de afecções musculoesqueléticas;</li>
+                    <li>Desenvolver e realizar um trabalho científico na especialidade, para apresentação e/ou publicação durante o período da residência médica;</li>
+                    <li>Desenvolver habilidades de liderança e gestão: aproveitar o contexto de hierarquia entre R1, R2 e R3 e o ambiente com assistentes e equipe não médica do hospital para preparar os residentes para futuros papeis de liderança e colaboração em contextos clínicos, acadêmicos, institucionais, associativos e corporativos;</li>
+                    <li>Capacitar a análise crítica e a avaliação realista sobre a possibilidade de incorporação de novas tecnologias e inovações na prática médica (como, por exemplo, novos materiais e técnicas terapêuticas, a cirurgia robótica, a impressão 3D para planejamento cirúrgico, e o uso de realidade virtual para treinamento de habilidades cirúrgicas);</li>
+                    <li>Desenvolver a habilidade de autoaprendizagem e de autonomia na educação continuada (através do treinamento de busca de parâmetros apropriados e da análise crítica das informações obtidas através de mecanismos de busca em ambiente virtual).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Competências por Ano -->
+        <details class="nested-details">
+            <summary><div class="summary-title"><i class="material-icons">looks_one</i><span>Objetivos ao Primeiro Ano (R1)</span></div></summary>
+            <div class="card-content">
+                <p><strong>Geral:</strong></p>
+                <p>Desenvolver e aprofundar os conhecimentos em anatomia, biomecânica e fisiologia humana do sistema musculoesquelético, com ênfase na anatomia das vias de acesso cirúrgico ortopédico e na semiologia ortopédica. Avaliar a literatura ortopédica nacional e internacional, utilizando os princípios da metodologia científica. Diagnosticar e indicar o tratamento das afecções de urgência em ortopedia e traumatologia.</p>
+                <p><strong>Específico:</strong></p>
+                <ul>
+                    <li>Realizar anamnese e exame físico ortopédico e interpretar seus principais achados, incluindo avaliação neurológica e vascular que forem pertinentes à avaliação ortopédica;</li>
+                    <li>Aplicar os princípios de anatomia do sistema musculoesquelético, bem como suas relações com demais órgãos e sistemas;</li>
+                    <li>Aplicar os princípios de histologia, embriologia e fisiologia relacionados ao sistema musculoesquelético e suas interações com os demais órgãos e sistemas;</li>
+                    <li>Aplicar os princípios de consolidação das fraturas;</li>
+                    <li>Indicar e interpretar os fundamentos e princípios dos exames diagnósticos complementares rotineiramente utilizados na prática ortopédica, sejam métodos de imagem (radiografia, ultrassonografia, tomografia computadorizada, ressonância magnética, cintilografia) ou laboratoriais (bioquímicos, microbiológicos);</li>
+                    <li>Atender as interconsultas e solicitações de parecer de outras especialidades e assistir os profissionais de outras áreas em visita médica ao paciente ortopédico;</li>
+                    <li>Informar ao paciente e/ou seu responsável legal, e realizar a prescrição do plano terapêutico;</li>
+                    <li>Elaborar e aplicar o termo de consentimento livre esclarecido de acordo com as normas vigentes;</li>
+                    <li>Realizar as rotinas pré-operatórias garantindo as condições para uma cirurgia segura;</li>
+                    <li>Realizar o planejamento cirúrgico e solicitar os exames complementares necessários para o ato cirúrgico;</li>
+                    <li>Realizar a rotina perioperatória (acompanhar a indução anestésica, posicionar o paciente na mesa cirúrgica, realizar a assepsia do membro ou região a ser operada, paramentar-se, montar a mesa auxiliar e instrumentar, observar os tempos operatórios, confeccionar curativo) e pós-operatórias imediatas;</li>
+                    <li class="surgical-competence"><p>Realizar os procedimentos cirúrgicos de pequeno e médio porte, sob supervisão, com aprendizado progressivo dos níveis de complexidade cirúrgica; auxiliar nos demais procedimentos, capacitando-se para;</p></li>
+                    <li>Diagnosticar as principais emergências e urgências ortopédicas e saber manejar inicialmente seu tratamento dentro do conceito do suporte avançado a vida do paciente;</li>
+                    <li>Realizar manobras ortopédicas para a redução incruenta de fraturas e de luxações dentro dos princípios da ética e integridade do paciente;</li>
+                    <li>Confeccionar e aplicar as diversas imobilizações provisórias e definitivas, incluindo órteses, aparelhos gessados, circulares e talas, para garantir o tratamento inicial ortopédico nas situações de urgência e emergência;</li>
+                    <li>Aplicar os princípios da fixação externa monoplanar e as montagens mais utilizadas no contexto do controle de danos no trauma pélvico e do esqueleto apendicular;</li>
+                    <li>Realizar o seguimento pós-operatório imediato e tardio do paciente ortopédico, incluindo o manejo da ferida cirúrgica, identificação e abordagem inicial das principais complicações;</li>
+                    <li>Diagnosticar as seguintes lesões ortopédicas: amputação de membros, fraturas de clavícula e escápula, luxação acromioclavicular e glenoumeral, lesão do plexo braquial, fraturas na extremidade proximal do úmero, fraturas diafisárias do úmero, fraturas na extremidade distal do úmero e luxações do cotovelo, fraturas da cabeça do rádio e olécrano, fraturas supracondilianas do úmero em crianças, demais fraturas do cotovelo na criança, fraturas dos ossos do antebraço, fraturas na extremidade distal do rádio no adulto, fraturas do punho na criança, fraturas do escafóide e ossos do carpo, fraturas da mão, luxações da mão, lesões dos tendões flexores e extensores do punho e da mão, fraturas expostas, processos infecciosos que envolvam o sistema musculoesquelético (osteomielite hematogênica aguda, artrite séptica, osteomielites subaguda e crônica, infecções específicas e não usuais), fraturas do anel pélvico, fraturas do acetábulo, fraturas e luxações do quadril, fraturas na extremidade proximal do fêmur no adulto, no idoso e na criança, fratura da diáfise do fêmur, fraturas na extremidade distal do fêmur e da patela, lesões ligamentares do joelho, lesões meniscais, lesões do aparelho extensor do joelho, luxações do joelho, fraturas do planalto tibial, fraturas dos ossos da perna, fratura do pilão tibial, fraturas e luxações do tornozelo no adulto, fraturas do tornozelo em crianças, entorses do tornozelo, fraturas do calcâneo, fraturas do tálus e de outros ossos do tarso, lesões da articulação de Lisfranc, fraturas do antepé, lesões músculo-tendíneas;</li>
+                    <li>Diagnosticar as intercorrências relacionadas às infecções músculoesqueléticas como osteomielite, artrite séptica, espondilodiscite, miosite e infecção de sítio cirúrgico, e conduzir a terapêutica inicial;</li>
+                    <li>Diagnosticar as complicações relacionadas às lesões musculoesqueléticas incluindo trombose venosa profunda, tromboembolismo pulmonar, embolia gordurosa e instabilidade hemodinâmica, e conduzir a estabilização inicial;</li>
+                    <li>Diagnosticar e conduzir o tratamento inicial das causas mais comuns de dor aguda de origem musculoesquelética, incluindo lombalgia, cervicalgia, síndrome dolorosa do ombro, tendinopatias agudas em geral, contusões, entorses e fraturas;</li>
+                    <li>Aplicar os conceitos básicos de dor como taxonomia, neuroanatomia específica, diferenciação dos quadros agudos e crônicos, as diferentes modalidades de tratamento e os princípios da abordagem interdisciplinar ao paciente;</li>
+                    <li>Valorizar os princípios da ética médica;</li>
+                    <li>Valorizar a relação custo/benefício às boas práticas na indicação de medicamentos e exames complementares;</li>
+                    <li>Demonstrar cuidado e respeito na interação com os pacientes e familiares, seus valores culturais, crenças e religião dos pacientes, oferecendo-lhes o melhor tratamento;</li>
+                    <li>Elaborar o prontuário médico de forma legível para cada paciente, contendo os dados clínicos para a boa condução do caso, preenchido em cada avaliação em ordem cronológica, com data, hora, assinatura e número de registro no Conselho Regional de Medicina e mantê-lo atualizado.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="nested-details">
+            <summary><div class="summary-title"><i class="material-icons">looks_two</i><span>Objetivos ao Segundo Ano (R2)</span></div></summary>
+            <div class="card-content">
+                <p><strong>Geral:</strong></p>
+                <p>Integrar as competências desenvolvidas no primeiro ano, estimular o raciocínio diagnóstico e elaboração de tratamento para as afecções do sistema musculoesquelético, incluindo as doenças ortopédicas e as relacionadas a reumatologia, neurologia, cirurgia vascular, malformações congênitas e deformidades adquiridas.</p>
+                <p><strong>Específico:</strong></p>
+                <ul>
+                    <li class="surgical-competence"><p>Diagnosticar, explicar e executar com capacidade técnica o tratamento cirúrgico das fraturas diafisárias simples de:</p><ul class="procedure-list"><li>Clavícula</li><li>Úmero</li><li>Antebraço</li><li>Fêmur</li><li>Tíbia</li></ul></li>
+                    <li class="surgical-competence"><p>Diagnosticar, explicar e executar com capacidade técnica o tratamento cirúrgico das fraturas articulares com traço simples de:</p><ul class="procedure-list"><li>Região do olecrano</li><li>Cabeça do rádio</li><li>Epicôndilo medial do úmero</li><li>Côndilo medial do úmero</li><li>Côndilo lateral do úmero</li><li>Extremidade distal do rádio</li><li>Extremidade distal da ulna</li><li>Côndilo lateral do fêmur</li><li>Côndilo medial do fêmur</li><li>Planalto tibial</li><li>Patela</li><li>Fratura maleolar</li></ul></li>
+                    <li class="surgical-competence"><p>Diagnosticar, explicar e executar com capacidade técnica o tratamento cirúrgico de:</p><ul class="procedure-list"><li>Fraturas do colo do fêmur sem desvio</li><li>Fratura transtrocanteriana</li><li>Fratura na extremidade distal do fêmur com traço simples</li></ul></li>
+                    <li>Explicar o conceito e montagem dos fixadores externos em tratamento de fratura periarticulares;</li>
+                    <li>Explicar o conceito e as opções de tratamento cirúrgico de Osteomielite crônica;</li>
+                    <li class="surgical-competence"><p>Diagnosticar e executar com capacidade técnica o tratamento cirúrgico das fraturas do pé e tornozelo, exceto as fraturas do calcâneo e tálus;</p></li>
+                    <li>Explicar o fundamento teórico das principais afecções ortopédicas não traumáticas do pé e tornozelo;</li>
+                    <li class="surgical-competence"><p>Explicar e executar com capacidade técnica o tratamento cirúrgico da ruptura do tendão calcâneo e fibulares;</p></li>
+                    <li>Explicar as técnicas cirúrgicas para tratamento do Hálux valgo; do pé plano; do neuroma de Morton; das deformidades dos dedos e do tratamento do pé torto congênito;</li>
+                    <li>Explicar o fundamento teórico das principais afecções ortopédicas não traumáticas do quadril;</li>
+                    <li>Explicar e indicar o tratamento clínico e ou cirúrgico das artroses primarias ou secundarias do quadril, artroplastia total cimentada, hibrida e não cimentada, e pares tribologicos;</li>
+                    <li>Diagnosticar e explicar o fundamento teórico da soltura asséptica e soltura séptica da artroplastia do quadril;</li>
+                    <li>Explicar e indicar o tratamento clínico e ou cirúrgico do Impacto femoroacetabular, lesão labral, bursite, pubalgia, lesões musculares e suas avulsões ao nível do quadril e necrose da cabeça femoral;</li>
+                    <li>Explicar e indicar o tratamento clínico e ou cirúrgico das fraturas de pelve, acetábulo e fratura periprotetica;</li>
+                    <li class="surgical-competence"><p>Explicar e executar com capacidade técnica a artroplastia parcial do quadril;</p></li>
+                    <li class="surgical-competence"><p>Explicar e executar com capacidade técnica a descompressão em casos de osteonecrose da cabeça femoral (foragem); artroplastia de ressecção e de todas as vias de acesso para quadril;</p></li>
+                    <li>Explicar o fundamento teórico das principais afecções ortopédicas não traumáticas do ombro e cotovelo;</li>
+                    <li>Explicar e indicar o tratamento clínico e ou cirúrgico das doenças do manguito rotador;</li>
+                    <li>Explicar e indicar o tratamento clínico e ou cirúrgico das instabilidades do ombro;</li>
+                    <li>Explicar e indicar o tratamento clínico e ou cirúrgico da capsulite adesiva e da tendinite calcárea do ombro;</li>
+                    <li>Explicar os princípios do tratamento cirúrgico das fraturas articulares da clavícula e cintura escapular; das fraturas complexas da extremidade proximal e distal do úmero; das fraturas complexas do cotovelo (cabeça do rádio, olécrano, coronoide); da luxação gleno umeral; da luxação acromioclavicular;</li>
+                    <li>Explicar o fundamento teórico das principais afecções ortopédicas não traumáticas do joelho;</li>
+                    <li class="surgical-competence"><p>Explicar e executar com capacidade técnica o tratamento cirúrgico do reparo de lesão do tendão patelar ou quadricipital;</p></li>
+                    <li>Explicar o fundamento teórico das principais afecções traumáticas e não traumáticas da coluna vertebral;</li>
+                    <li>Explicar o fundamento teórico do tratamento inicial das fraturas de coluna e trauma raquimedular, incluindo as indicações do tratamento clínico e cirúrgico, e os princípios de imobilização e fixação cirúrgica;</li>
+                    <li>Explicar o fundamento teórico das afecções ortopédicas não traumáticas da mão e punho, e traumáticas como lesão de nervos periféricos, instabilidade cárpica e radioulnar distal;</li>
+                    <li class="surgical-competence"><p>Explicar e executar o tratamento cirúrgico de:</p><ul class="procedure-list"><li>Dedo em gatilho</li><li>Síndrome do túnel do carpo</li><li>Cisto sinovial do punho</li><li>Reparo de tendões extensores</li><li>Infecções na mão</li><li>Enxertia de pele e vias de acesso para punho e mão</li></ul></li>
+                    <li>Explicar o fundamento teórico das principais afecções não traumáticas da ortopedia pediátrica;</li>
+                    <li class="surgical-competence"><p>Explicar e executar com capacidade técnica o tratamento cirúrgico de:</p><ul class="procedure-list"><li>Fratura do esqueleto imaturo no antebraço</li><li>Fratura do esqueleto imaturo no tornozelo</li><li>Fratura supracondiliana de úmero</li><li>Correção de deformidades com epifisiodeses percutâneas</li><li>Tenotomias</li></ul></li>
+                    <li>Explicar o fundamento teórico do tratamento clínico e cirúrgico da Doença de Legg Calve Perthes e da Displasia do Desenvolvimento do Quadril;</li>
+                    <li>Explicar o fundamento teórico da avaliação radiológica de deformidade e planejamento préoperatório de correção de deformidades (CORA, ACA), do uso de fixadores externos bi e trifocal, bem como no tratamento cirúrgico de perdas ósseas com transporte ósseo;</li>
+                    <li>Dominar e compreender os princípios para desenvolver o raciocínio crítico envolvido no estudo da oncologia ortopédica no seu diagnóstico clínico, laboratorial e radiológico das lesões pseudotumorais, neoplasias benignas e malignas (primárias e metastáticas) que acometem o aparelho locomotor;</li>
+                    <li>Dominar e realizar o diagnóstico diferencial entre lesões pseudotumorais, neoplasias benignas e malignas (primárias e metastáticas) e outras condições ortopédicas que acometem o aparelho locomotor; do estadiamento local e sistêmico das neoplasias benignas e malignas (primárias e metastáticas) que acometem o aparelho locomotor;</li>
+                    <li>Explicar o fundamento teórico da osteoporose e doenças relacionadas ao metabolismo ósseo, bem como seus tratamentos;</li>
+                    <li>Explicar os princípios de reabilitação pós afecção no aparelho locomotor e as indicações de órteses e próteses;</li>
+                    <li>Explicar o fundamento teórico das principais síndromes dolorosas (miofascial, neuropática, osteoartrite, síndrome complexa de dor regional e fibromialgia);</li>
+                    <li>Explicar a avaliação de dor, mensuração de intensidade, principais escalas, questionário DN4, e indicações para solicitação de exames complementares (radiografias, ultrassonografia, tomografia, eletroneuromiografia, ressonância magnética).</li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="nested-details">
+            <summary><div class="summary-title"><i class="material-icons">looks_3</i><span>Objetivos ao Terceiro Ano (R3)</span></div></summary>
+            <div class="card-content">
+                <p><strong>Geral:</strong></p>
+                <p>Integrar o conhecimento dos anos anteriores e aprofundar nas afecções dos segmentos nas áreas de conhecimento: Coluna, Quadril, Joelho, Pé e Tornozelo, Ombro e Cotovelo, Cirurgia da Mão, Dor, Tumores, Ortopedia Pediátrica, Osteometabólicas, Trauma, Reconstrução de Membros, Fixadores Externos e Artroscopia.</p>
+                <p><strong>Específico:</strong></p>
+                <ul>
+                    <li>Descrever os princípios de biomecânica geral, marcha normal e patológica e desenvolvimento postural;</li>
+                    <li class="surgical-competence"><p>Explicar e executar com capacidade técnica os procedimentos/cirurgias para tratamento de:</p><ul class="procedure-list"><li>Luxação acrômioclavicular</li><li>Fratura de úmero proximal (2 ou 3 partes de Neer)</li><li>Tríade terrível do cotovelo</li><li>Fratura do processo coronóide</li><li>Fratura da extremidade distal do úmero</li><li>Fratura complexa proximal do antebraço</li><li>Fratura complexa distal de rádio e ulna</li><li>Fratura de colo de fêmur desviada</li><li>Fratura intertrocantérica complexa</li><li>Fratura subtrocantérica</li><li>Fratura supra-intercondileana de fêmur</li><li>Fratura de planalto tibial bicondilar (sem acometimento posterior)</li><li>Fratura maleolar complexa</li><li>Fratura de pilão tibial (traço simples)</li><li>Lesões simples do anel pélvico</li></ul></li>
+                    <li class="surgical-competence"><p>Explicar e executar com capacidade técnica o tratamento cirúrgico de:</p><ul class="procedure-list"><li>Fraturas fechadas e expostas</li><li>Descolamentos epifisários</li><li>Complicações (fraturas e pseudoartroses)</li><li>Uso de fixadores externos</li><li>Cobertura cutânea ou amputações</li></ul></li>
+                    <li class="surgical-competence"><p>Diagnosticar e executar o tratamento no trauma esportivo, incluindo lesões musculotendíneas, entorses, fraturas por estresse e tendinites, bem como participar da reabilitação e acompanhar o retorno à atividade esportiva;</p></li>
+                    <li>Explicar o fundamento teórico da artroscopia, os instrumentais utilizados, as indicações e especificidades do manejo nas diversas articulações. Realizar na videoartroscopia de joelho e ombro as etapas de triangulação, identificação e palpação das estruturas articulares;</li>
+                    <li>Explicar o fundamento teórico das técnicas cirúrgicas de reconstrução intra e extra-articular dos ligamentos do joelho; meniscectomia parcial e reparo meniscal, tratamento das lesões em menisco discoide, cisto poplíteo, instabilidade patelofemoral e osteotomias e artroplastia do joelho;</li>
+                    <li>Explicar o fundamento teórico das técnicas cirúrgicas das alterações ortopédicas no pé e tornozelo, como reconstruções ligamentares, artrodeses, osteotomias e amputações;</li>
+                    <li class="surgical-competence"><p>Explicar e executar com capacidade técnica o tratamento cirúrgico de:</p><ul class="procedure-list"><li>Epifisiólise femoral proximal</li><li>Fratura do fêmur no esqueleto imaturo (incluindo hastes flexíveis)</li><li>Osteotomias e epifisiodese</li></ul></li>
+                    <li>Explicar o fundamento teórico da paralisia infantil e cerebral, alterações do desenvolvimento neuro-postural, miopatias e neuropatias, bem como as indicações de tratamento;</li>
+                    <li>Explicar e o fundamento teórico do tratamento das lesões tumorais, pseudotumorais e neoplasias malignas incluindo modalidades de tratamento neoadjuvante/adjuvante das neoplasias malignas (primárias e metastáticas), o conceito de margens cirúrgicas e cirurgias preservadoras ou não de membros;</li>
+                    <li>Explicar a indicação cirúrgica participar ou executar as cirurgias oncológicas no aparelho locomotor: Biópsias percutâneas; Ressecção simples de lesões pseudo tumorais e neoplasias benignas; Fixação profilática ou na vigência de fraturas patológicas (metástases ósseas); Amputações abaixo e acima do joelho;</li>
+                    <li>Explicar o fundamento teórico da necrose asséptica da cabeça femoral e das osteoartroses de quadril, bem como descrever as técnicas das osteotomias femorais e pélvicas, das artroplastias do quadril, primária e de revisão, incluindo vias de acesso, e os princípios da artroscopia de quadril e tratamento de impacto femoroacetabular;</li>
+                    <li>Explicar o fundamento teórico e a indicação cirúrgica, bem como participar ou executar as cirurgias da coluna vertebral: fraturas da coluna, acesso anterior cervical, acesso posterior cervical, torácico e lombar, escoliose, espondilolistese, artrodese, tração cranial, endoscopia, laminectomia e técnicas de descompressão, infiltração e biópsia;</li>
+                    <li class="surgical-competence"><p>Explicar o fundamento teórico das artroplastias do ombro e cotovelo no tratamento das afecções degenerativas, inflamatórias ou sequelas pós traumática; executar tratamentos cirúrgicos de:</p><ul class="procedure-list"><li>Fraturas na cintura escapular, ombro e cotovelo</li><li>Reparo do manguito rotador</li></ul></li>
+                    <li>Explicar a indicação cirúrgica e participar ou executar as cirurgias de tratamento da fraturas na cintura escapular, ombro e cotovelo, bem como reparo do manguito rotador, incluindo manejo das feridas e orientações pós-operatório;</li>
+                    <li>Explicar o fundamento teórico do uso de fixadores externos nas pseudoartroses, infecções, perda óssea, deformidades congênitas, discrepâncias dos membros inferiores, alongamento ósseo, distração osteogênica e transporte ósseo;</li>
+                    <li>Explicar o fundamento teórico da prevenção de dor crônica pós-operatória, o tratamento multimodal de dor, a dor oncológica e seu tratamento;</li>
+                    <li>Explicar o fundamento teórico do uso de fixadores externos para tratamento das enfermidades: doença de Blount, deficiencia congênita femoral, hemimelias, pé torto inveterado, deformidades secundarias a osteocondromatose multiplas hereditaria, sequela de epifisiolise femoral proximal, sequela de epifisiodeses traumaticas ou pos infecção), métodos de controle fisário e epifisiodese no tratamento de deformidade e anisomelia, técnicas de reconstrução associada a sintese interna (Fixador assistindo haste intramedular, alongamento sobre ou seguido de placa ou haste, artrodese com fixador externo e sintese interna, Artrodiastase aplicada a proteção articular e em tratamento de processos degenerativos articulares, Artrodiastase em tratamento de deformidades articulares (hemofilia, artrogripose, pé torto inveterado, contraturas pos traumaticas, sequelas de queimaduras, pe equino grave/rígido);</li>
+                    <li>Explicar o fundamento teórico do uso de fixadores externos em técnicas de reconstrução associada a sintese interna, artrodiastase (aplicada a proteção articular, em tratamento de processos degenerativos articulares), ou em tratamento de deformidades articulares (sequela de hemofilia, artrogripose, pé torto inveterado, contraturas pos traumaticas, sequelas de queimaduras, pe equino grave/rígido);</li>
+                    <li>Realizar o acompanhamento dos pacientes assistidos, responsabilizando-se pelas condutas e atentando-se as possíveis complicações, sempre se reportando e recebendo orientações dos preceptores e supervisor do programa;</li>
+                    <li>Auxiliar os preceptores nas atividades junto aos demais residentes;</li>
+                    <li>Participar de equipes multiprofissionais no atendimento ao paciente, respeitando os cuidados éticos e a integridade do enfermo;</li>
+                    <li>Decidir sob condições adversas, com controle emocional e equilíbrio, aplicando liderança para minimizar eventuais complicações, mantendo consciência de suas limitações;</li>
+                    <li>Produzir um artigo científico, utilizando o método de investigação adequado e tornar pública a produção (em congresso médico, revista científica ou em forma de monografia).</li>
+                </ul>
+            </div>
+        </details>
+        
+        <footer>
+            <p>Fonte: CET/SBOT; disponível em: <a href="https://sbot.org.br/wp-content/uploads/2025/05/PROPOSTA-MATRIZ_COMPETENCIAS_SBOT_VERSAO-FINAL-CET_10_MAIO_2024.pdf" target="_blank" rel="noopener noreferrer">https://sbot.org.br/wp-content/uploads/2025/05/PROPOSTA-MATRIZ_COMPETENCIAS_SBOT_VERSAO-FINAL-CET_10_MAIO_2024.pdf</a></p>
+        </footer>
+    </div>
+</body>
+</html>
